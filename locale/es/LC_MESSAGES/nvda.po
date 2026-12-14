@@ -1,0 +1,332 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: githubReleaseDownloader 1.0.0\n"
+"POT-Creation-Date: 2026-12-04 17:20-0300\n"
+"PO-Revision-Date: 2026-12-04 17:20-0300\n"
+"Last-Translator: Leo\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "GitHub Release Downloader"
+msgstr "Descargador de releases de GitHub"
+
+msgid "Browse and download the latest releases and assets from any GitHub repository directly from NVDA."
+msgstr "Explora y descarga las últimas releases y archivos de cualquier repositorio de GitHub directamente desde NVDA."
+
+msgid "&GitHub Release Downloader..."
+msgstr "&Descargador de releases de GitHub..."
+
+msgid "Browse and download releases from GitHub repositories"
+msgstr "Explorar y descargar releases de repositorios de GitHub"
+
+msgid "Opens the GitHub Release Downloader window."
+msgstr "Abre la ventana del Descargador de releases de GitHub."
+
+msgid "Repository or release not found on GitHub (HTTP 404). Check the owner and repository name."
+msgstr "No se encontró el repositorio o la release en GitHub (HTTP 404). Verifica el propietario y el nombre del repositorio."
+
+msgid "Authentication failed (HTTP 401). Check your GitHub personal access token."
+msgstr "Error de autenticación (HTTP 401). Verifica tu token de acceso personal de GitHub."
+
+msgid "GitHub API rate limit exceeded (HTTP {code}). Try again after {time} or configure a personal access token."
+msgstr "Se superó el límite de peticiones de la API de GitHub (HTTP {code}). Intenta de nuevo después de las {time} o configura un token de acceso personal."
+
+msgid "Access denied or GitHub API rate limit exceeded (HTTP {code}). Configuring a personal access token may help."
+msgstr "Acceso denegado o límite de la API de GitHub superado (HTTP {code}). Configurar un token de acceso personal puede ayudar."
+
+msgid "GitHub API Token (Optional)"
+msgstr "Token de API de GitHub (opcional)"
+
+msgid "An optional GitHub Personal Access Token increases API rate limits from 60 to 5,000 requests per hour and allows downloading releases from private repositories."
+msgstr "Un token de acceso personal de GitHub opcional aumenta el límite de la API de 60 a 5000 peticiones por hora y permite descargar releases de repositorios privados."
+
+msgid "Personal access &token (leave blank to remove):"
+msgstr "&Token de acceso personal (dejar en blanco para eliminar):"
+
+msgid "Personal access token"
+msgstr "Token de acceso personal"
+
+msgid "&Repository (owner/repo or GitHub URL):"
+msgstr "&Repositorio (propietario/repo o URL de GitHub):"
+
+msgid "GitHub repository"
+msgstr "Repositorio de GitHub"
+
+msgid "&Search Releases"
+msgstr "&Buscar releases"
+
+msgid "Save &Favorite"
+msgstr "Guardar &favorito"
+
+msgid "Include &pre-releases"
+msgstr "Incluir &versiones preliminares (pre-releases)"
+
+msgid "API &Token..."
+msgstr "T&oken de API..."
+
+msgid "Available re&leases:"
+msgstr "&Releases disponibles:"
+
+msgid "Available releases"
+msgstr "Releases disponibles"
+
+msgid "Tag"
+msgstr "Etiqueta"
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Published"
+msgstr "Publicada"
+
+msgid "Files"
+msgstr "Archivos"
+
+msgid "Release &notes:"
+msgstr "&Notas de la versión:"
+
+msgid "Open Release &Page"
+msgstr "Abrir &página de la release"
+
+msgid "Release notes"
+msgstr "Notas de la versión"
+
+msgid "&Downloadable files (assets):"
+msgstr "Archivos &descargables:"
+
+msgid "Downloadable files"
+msgstr "Archivos descargables"
+
+msgid "File Name"
+msgstr "Nombre del archivo"
+
+msgid "Size"
+msgstr "Tamaño"
+
+msgid "Downloads"
+msgstr "Descargas"
+
+msgid "Destination &folder:"
+msgstr "&Carpeta de destino:"
+
+msgid "Destination folder"
+msgstr "Carpeta de destino"
+
+msgid "&Browse..."
+msgstr "&Examinar..."
+
+msgid "&Open folder after download"
+msgstr "Abrir carpeta al &finalizar la descarga"
+
+msgid "Ready. Enter a GitHub repository and press Search Releases."
+msgstr "Listo. Ingresa un repositorio de GitHub y pulsa Buscar releases."
+
+msgid "Download progress"
+msgstr "Progreso de la descarga"
+
+msgid "&Download Selected"
+msgstr "&Descargar seleccionado"
+
+msgid "C&ancel Download"
+msgstr "C&ancelar descarga"
+
+msgid "Open &Folder"
+msgstr "&Abrir carpeta"
+
+msgid "&Close"
+msgstr "&Cerrar"
+
+msgid "Remove &Favorite"
+msgstr "Quitar &favorito"
+
+msgid "Enter a valid repository before saving it as a favorite: {error}"
+msgstr "Ingresa un repositorio válido antes de guardarlo como favorito: {error}"
+
+msgid "Invalid Repository"
+msgstr "Repositorio inválido"
+
+msgid "{repo} saved to favorites."
+msgstr "{repo} guardado en favoritos."
+
+msgid "{repo} removed from favorites."
+msgstr "{repo} eliminado de favoritos."
+
+msgid "GitHub API token saved."
+msgstr "Token de API de GitHub guardado."
+
+msgid "GitHub API token cleared."
+msgstr "Token de API de GitHub eliminado."
+
+msgid "Invalid repository format: {error}"
+msgstr "Formato de repositorio inválido: {error}"
+
+msgid "Searching releases for {repo}..."
+msgstr "Buscando releases de {repo}..."
+
+msgid "No releases found for {repo}."
+msgstr "No se encontraron releases para {repo}."
+
+msgid "Pre-release"
+msgstr "Pre-release"
+
+msgid "Stable"
+msgstr "Estable"
+
+msgid "Found {count} releases for {repo}."
+msgstr "Se encontraron {count} releases para {repo}."
+
+msgid "GitHub Error"
+msgstr "Error de GitHub"
+
+msgid "Author: {author}"
+msgstr "Autor: {author}"
+
+msgid "Published: {date}"
+msgstr "Publicada: {date}"
+
+msgid "No release notes provided."
+msgstr "No se incluyeron notas de la versión."
+
+msgid "{name} (Source archive)"
+msgstr "{name} (Código fuente)"
+
+msgid "Unknown"
+msgstr "Desconocido"
+
+msgid "Select download folder"
+msgstr "Seleccionar carpeta de descarga"
+
+msgid "Could not open folder: {error}"
+msgstr "No se pudo abrir la carpeta: {error}"
+
+msgid "Folder Error"
+msgstr "Error de carpeta"
+
+msgid "Select a file from the list to download."
+msgstr "Selecciona un archivo de la lista para descargar."
+
+msgid "No File Selected"
+msgstr "Ningún archivo seleccionado"
+
+msgid "The file '{name}' already exists in '{folder}'. Overwrite it?"
+msgstr "El archivo '{name}' ya existe en '{folder}'. ¿Deseas sobrescribirlo?"
+
+msgid "Confirm Overwrite"
+msgstr "Confirmar sobrescritura"
+
+msgid "Downloading {name}..."
+msgstr "Descargando {name}..."
+
+msgid "Downloading {name}: {downloaded} of {total} ({percent}%)"
+msgstr "Descargando {name}: {downloaded} de {total} ({percent}%)"
+
+msgid "Downloading {name}: {downloaded}"
+msgstr "Descargando {name}: {downloaded}"
+
+msgid "Download complete: {path}"
+msgstr "Descarga completada: {path}"
+
+msgid "Download complete: {name}"
+msgstr "Descarga completada: {name}"
+
+msgid "Download cancelled: {name}"
+msgstr "Descarga cancelada: {name}"
+
+msgid "Download Error"
+msgstr "Error de descarga"
+
+msgid "Cancelling download..."
+msgstr "Cancelando descarga..."
+
+msgid "A download is currently in progress. Cancel it and close?"
+msgstr "Hay una descarga en curso. ¿Deseas cancelarla y cerrar?"
+
+msgid "Download in Progress"
+msgstr "Descarga en curso"
+
+msgid "Share Download Link"
+msgstr "Compartir enlace de descarga"
+
+msgid "Choose how you want to share the link for '{name}':"
+msgstr "Elige cómo quieres compartir el enlace de '{name}':"
+
+msgid "Share &message:"
+msgstr "&Mensaje para compartir:"
+
+msgid "Share message"
+msgstr "Mensaje para compartir"
+
+msgid "&Copy Full Message"
+msgstr "&Copiar mensaje completo"
+
+msgid "Copy &Link Only"
+msgstr "Copiar solo el en&lace"
+
+msgid "Share via &Email"
+msgstr "Compartir por &correo electrónico"
+
+msgid "Share on &WhatsApp"
+msgstr "Compartir en &WhatsApp"
+
+msgid "Share on &Telegram"
+msgstr "Compartir en &Telegram"
+
+msgid "Share message copied to clipboard."
+msgstr "Mensaje para compartir copiado al portapapeles."
+
+msgid "Could not copy to the clipboard."
+msgstr "No se pudo copiar al portapapeles."
+
+msgid "Clipboard Error"
+msgstr "Error de portapapeles"
+
+msgid "Download link copied to clipboard."
+msgstr "Enlace de descarga copiado al portapapeles."
+
+msgid "Download &Options..."
+msgstr "&Opciones de descarga..."
+
+msgid "Select a file from the list first."
+msgstr "Selecciona primero un archivo de la lista."
+
+msgid "&1. Download file"
+msgstr "&1. Descargar el archivo"
+
+msgid "&2. Copy download link to clipboard"
+msgstr "&2. Copiar el enlace de la descarga al portapapeles"
+
+msgid "&3. Share link..."
+msgstr "&3. Compartir el enlace..."
+
+msgid "&4. Download file using browser"
+msgstr "&4. Descargar el archivo mediante el navegador"
+
+msgid "Download link copied to clipboard: {name}"
+msgstr "Enlace de descarga copiado al portapapeles: {name}"
+
+msgid "Could not copy the download link to the clipboard."
+msgstr "No se pudo copiar el enlace de descarga al portapapeles."
+
+msgid "Opening download in browser: {name}"
+msgstr "Abriendo la descarga en el navegador: {name}"
+
+msgid "Open Fa&vorites..."
+msgstr "Abrir favorito&s..."
+
+msgid "Clear Repositor&y"
+msgstr "&Limpiar repositorio"
+
+msgid "You have no saved favorite repositories."
+msgstr "No tenés repositorios favoritos guardados."
+
+msgid "Favorite Repositories"
+msgstr "Repositorios favoritos"
+
+msgid "Choose a repository to put in the search field."
+msgstr "Elegí un repositorio para cargarlo en el cuadro de búsqueda."
