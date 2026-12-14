@@ -4,15 +4,18 @@
 from __future__ import annotations
 
 import datetime
+import json
 import subprocess
 import threading
 import webbrowser
+from dataclasses import replace
 from pathlib import Path
 from typing import Optional
 
 import addonHandler
 import api
 import gui
+import languageHandler
 import ui
 import wx
 
@@ -410,6 +413,10 @@ class GitHubReleaseDownloaderDialog(wx.Dialog):
 
 		action_row.AddStretchSpacer()
 
+		manual_btn = wx.Button(panel, label=_("User &Manual"))
+		manual_btn.Bind(wx.EVT_BUTTON, self._on_open_manual)
+		action_row.Add(manual_btn, 0, wx.RIGHT, 6)
+
 		self.close_btn = wx.Button(panel, wx.ID_CLOSE, label=_("&Close"))
 		self.close_btn.Bind(wx.EVT_BUTTON, self._on_close_button)
 		action_row.Add(self.close_btn, 0)
@@ -456,28 +463,105 @@ class GitHubReleaseDownloaderDialog(wx.Dialog):
 		event.Skip()
 
 	def _on_open_favorites(self, event: wx.CommandEvent) -> None:
-		favorites = self.store.favorite_repo_choices(self.settings)
-		if not favorites:
-			gui.messageBox(
-				_("You have no saved favorite repositories."),
-				_("Favorite Repositories"),
-				wx.OK | wx.ICON_INFORMATION,
-				parent=self,
-			)
-			return
+		dlg = wx.Dialog(self, title=_("Favorite Repositories"), style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
+		layout = wx.BoxSizer(wx.VERTICAL)
+		label = _("Choose a repository to put in the search field.")
+		layout.Add(wx.StaticText(dlg, label=label), 0, wx.ALL, 8)
+		repos = wx.ListBox(dlg, size=(420, 180))
+		repos.SetName(_("Favorite Repositories"))
+		layout.Add(repos, 1, wx.EXPAND | wx.LEFT | wx.RIGHT, 8)
+		buttons = wx.BoxSizer(wx.HORIZONTAL)
+		choose = wx.Button(dlg, wx.ID_OK, label=_("&Use Repository"))
+		import_btn = wx.Button(dlg, label=_("&Import Favorites..."))
+		export_btn = wx.Button(dlg, label=_("&Export Favorites..."))
+		cancel = wx.Button(dlg, wx.ID_CANCEL)
+		for button in (choose, import_btn, export_btn, cancel):
+			buttons.Add(button, 0, wx.RIGHT, 6)
+		layout.Add(buttons, 0, wx.ALL, 8)
+		dlg.SetSizerAndFit(layout)
 
-		dlg = wx.SingleChoiceDialog(
-			self,
-			_("Choose a repository to put in the search field."),
-			_("Favorite Repositories"),
-			favorites,
-		)
+		def refresh() -> None:
+			favorites = self.store.favorite_repo_choices(self.settings)
+			repos.Set(favorites)
+			choose.Enable(bool(favorites))
+			export_btn.Enable(bool(favorites))
+			if favorites:
+				repos.SetSelection(0)
+
+		def import_favorites(event: wx.CommandEvent) -> None:
+			if self._transfer_favorites(dlg, importing=True):
+				refresh()
+
+		import_btn.Bind(wx.EVT_BUTTON, import_favorites)
+		export_btn.Bind(wx.EVT_BUTTON, lambda event: self._transfer_favorites(dlg, importing=False))
+		repos.Bind(wx.EVT_LISTBOX_DCLICK, lambda event: dlg.EndModal(wx.ID_OK))
+		choose.SetDefault()
+		refresh()
+		(repos if choose.IsEnabled() else import_btn).SetFocus()
+		selected = ""
 		try:
 			if dlg.ShowModal() == wx.ID_OK:
-				self.repo_ctrl.SetValue(dlg.GetStringSelection())
-				self.repo_ctrl.SetFocus()
+				selected = repos.GetStringSelection()
 		finally:
 			dlg.Destroy()
+		if selected:
+			self.repo_ctrl.SetValue(selected)
+			self.repo_ctrl.SetFocus()
+
+	def _transfer_favorites(self, parent: wx.Window, *, importing: bool) -> bool:
+		title = _("Import Favorites") if importing else _("Export Favorites")
+		style = wx.FD_OPEN | wx.FD_FILE_MUST_EXIST if importing else wx.FD_SAVE | wx.FD_OVERWRITE_PROMPT
+		with wx.FileDialog(
+			parent, title, defaultFile="" if importing else "github-favorites.json",
+			wildcard=_("JSON files (*.json)|*.json"), style=style,
+		) as dlg:
+			if dlg.ShowModal() != wx.ID_OK:
+				return False
+			path = Path(dlg.GetPath())
+
+		favorites = self.store.favorite_repo_choices(self.settings)
+		try:
+			if importing:
+				count = self._import_favorites(path, favorites)
+				message = _("Favorites added: {count}.").format(count=count)
+			else:
+				path.write_text(json.dumps(favorites, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+				message = _("Favorites exported: {count}.").format(count=len(favorites))
+		except ValueError:
+			message = _("The file must contain a JSON list of valid GitHub repositories.")
+			gui.messageBox(message, title, wx.OK | wx.ICON_ERROR, parent=parent)
+			return False
+		except OSError as exc:
+			gui.messageBox(str(exc), title, wx.OK | wx.ICON_ERROR, parent=parent)
+			return False
+
+		ui.message(message)
+		return True
+
+	def _import_favorites(self, path: Path, favorites: list[str]) -> int:
+		payload = json.loads(path.read_text(encoding="utf-8-sig"))
+		if not isinstance(payload, list) or any(not isinstance(item, str) for item in payload):
+			raise ValueError("Expected a JSON list of repository strings")
+		seen = {item.lower() for item in favorites}
+		additions = []
+		for item in payload:
+			owner, repo = parse_repository_input(item)
+			slug = f"{owner}/{repo}"
+			if slug.lower() not in seen:
+				additions.append(slug)
+				seen.add(slug.lower())
+		if additions:
+			settings = replace(self.settings, favorite_repos=self.settings.favorite_repos + additions)
+			self.store.save(settings)
+			self.settings = settings
+			self._update_favorite_button_label()
+		return len(additions)
+
+	def _on_open_manual(self, event: wx.CommandEvent) -> None:
+		language = languageHandler.getLanguage().replace("-", "_").split("_", 1)[0]
+		doc_root = Path(__file__).resolve().parents[2] / "doc"
+		manual = doc_root / ("es" if language == "es" else "en") / "readme.html"
+		webbrowser.open(manual.as_uri())
 
 	def _on_clear_repo(self, event: wx.CommandEvent) -> None:
 		self.repo_ctrl.SetValue("")
@@ -957,7 +1041,8 @@ class GitHubReleaseDownloaderDialog(wx.Dialog):
 			self.status_label.SetLabel(_("Cancelling download..."))
 
 	def _on_char_hook(self, event: wx.KeyEvent) -> None:
-		if event.GetKeyCode() == wx.WXK_ESCAPE:
+		focus = wx.Window.FindFocus()
+		if event.GetKeyCode() == wx.WXK_ESCAPE and focus and wx.GetTopLevelParent(focus) is self:
 			self.Close()
 			return
 		event.Skip()

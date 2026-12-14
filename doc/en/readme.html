@@ -1,36 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>GitHub Release Downloader</title>
-</head>
-<body>
+<html lang="en"><head><meta charset="utf-8"><title>GitHub Release Downloader</title></head><body>
+<main>
 <h1>GitHub Release Downloader</h1>
-<p>An NVDA add-on to browse and download the latest releases and assets from any GitHub repository.</p>
-<h2>Features</h2>
+<p>NVDA add-on by Leo for finding releases and downloading files from GitHub.</p>
+<h2>Search and download</h2>
 <ul>
-<li>Search releases by <code>owner/repo</code> (e.g., <code>nvaccess/nvda</code>) or by pasting a GitHub URL.</li>
-<li>Save and open favorite repositories.</li>
-<li>Optionally include pre-releases.</li>
-<li>Read release notes, publication date, author, and open the release page in your web browser.</li>
-<li>Open a 4-option action menu for any selected release file (<code>Enter</code>, context menu, or <strong>Download Options...</strong>):</li>
+<li>Open the add-on with NVDA+Alt+G or from NVDA menu → Tools → GitHub Release Downloader.</li>
+<li>Enter an owner/repository pair, such as nvaccess/nvda, or paste a GitHub repository URL. Press Enter or choose Search Releases. The field opens empty and searches are not saved. Clear Repository empties the field and returns focus to it.</li>
+<li>Browse Available releases to read the version, release type, publication date and file count. Use Release notes to read the details, or Open Release Page to open GitHub in your browser.</li>
+<li>Select a file in Downloadable files and open Download Options. You can download it with progress feedback, copy its link, share it by email, WhatsApp or Telegram (or copy the formatted message), or download it in your browser.</li>
+<li>Use Browse to choose the destination folder. Open Folder opens it immediately. Open folder after download opens it automatically when a download finishes. Cancel Download stops an active download.</li>
 </ul>
-<ol>
-<li>Download the file directly with progress feedback and cancellation support.</li>
-<li>Copy the download link to the clipboard.</li>
-<li>Share the download link (copy formatted message, email, WhatsApp, or Telegram).</li>
-<li>Download the file using your web browser.</li>
-</ol>
+<h2>Favorites</h2>
 <ul>
-<li>Optional GitHub Personal Access Token support to raise API rate limits or access private repositories.</li>
+<li>With a repository in the search field, use Save Favorite or Remove Favorite. The list appears under Open Favorites. Select a repository and choose Use Repository to put it in the search field.</li>
+<li>Choose Export Favorites to save your favorites as a JSON file. The file contains repository names only. GitHub tokens and other settings are excluded.</li>
+<li>Choose Import Favorites and select the JSON file. Import adds new repositories to the end of the list and skips duplicates, ignoring case. Existing favorites are kept. If the file contains an invalid entry, the import leaves your favorites intact.</li>
 </ul>
-<h2>Usage</h2>
-<ol>
-<li>Press <code>NVDA+Alt+G</code> or open <strong>NVDA Menu -&gt; Tools -&gt; GitHub Release Downloader...</strong>.</li>
-<li>Enter a repository (<code>owner/repo</code> or GitHub URL) and press <strong>Enter</strong> or <strong>Search Releases</strong>.</li>
-<li>Navigate the <strong>Available releases</strong> list with the arrow keys.</li>
-<li>Move to <strong>Downloadable files</strong> and press <strong>Enter</strong>, the Context Menu key, or <strong>Download Options...</strong> to choose one of the 4 actions.</li>
-</ol>
-<p>You can customize the shortcut in <strong>NVDA Menu -&gt; Preferences -&gt; Input Gestures -&gt; GitHub Release Downloader</strong>.</p>
-</body>
-</html>
+<h2>Keyboard shortcuts</h2>
+<ul>
+<li>NVDA+Alt+G opens the add-on. You can change this shortcut under NVDA menu → Preferences → Input Gestures → GitHub Release Downloader.</li>
+<li>Tab and Shift+Tab move between controls. Arrow keys move through lists. Space activates a focused button or toggles a checkbox.</li>
+<li>Enter in the repository field searches. Enter on a release moves to its files when available. Enter, the Context Menu key or Shift+F10 on a file opens Download Options.</li>
+<li>In the file action menu, 1 downloads, 2 copies the link, 3 shares it and 4 opens the download in your browser.</li>
+<li>In the English interface, Alt+V opens Favorites, Alt+Y clears the repository field and Alt+M opens this manual. In Favorites, Alt+U uses the selected repository, Alt+I imports and Alt+E exports.</li>
+<li>Escape closes the current dialog. If you close the main window during a download, the add-on asks whether to cancel it.</li>
+</ul>
+<h2>Other options</h2>
+<ul>
+<li>Include pre-releases includes preview versions in the results.</li>
+<li>API Token lets you set or remove an optional GitHub personal access token for a higher API limit or for repositories the token can access.</li>
+<li>User Manual opens this reference. It is also included as the add-on's help file.</li>
+</ul>
+<h2>Changelog</h2>
+<ul>
+<li>1.0.5 — Added JSON import and export for favorites, and a bilingual manual with shortcuts, options and changelog.</li>
+<li>1.0.4 — Favorites appear only under Open Favorites. The repository field is a plain text box.</li>
+<li>1.0.3 — The repository field opens empty. Search history is no longer saved and old history is removed from writable settings.</li>
+<li>1.0.2 — Invalid repository format clears the field and restores focus after the warning.</li>
+<li>1.0.1 — Added Open Favorites and Clear Repository. A GitHub 404 clears the rejected entry.</li>
+<li>1.0.0 — Original release by Leo with GitHub release browsing, downloads, link sharing, favorites and optional API token.</li>
+</ul>
+</main>
+</body></html>

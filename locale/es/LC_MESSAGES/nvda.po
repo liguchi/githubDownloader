@@ -330,3 +330,33 @@ msgstr "Repositorios favoritos"
 
 msgid "Choose a repository to put in the search field."
 msgstr "Elegí un repositorio para cargarlo en el cuadro de búsqueda."
+
+msgid "User &Manual"
+msgstr "&Manual de usuario"
+
+msgid "&Use Repository"
+msgstr "&Usar repositorio"
+
+msgid "&Import Favorites..."
+msgstr "&Importar favoritos..."
+
+msgid "&Export Favorites..."
+msgstr "&Exportar favoritos..."
+
+msgid "Import Favorites"
+msgstr "Importar favoritos"
+
+msgid "Export Favorites"
+msgstr "Exportar favoritos"
+
+msgid "JSON files (*.json)|*.json"
+msgstr "Archivos JSON (*.json)|*.json"
+
+msgid "Favorites added: {count}."
+msgstr "Favoritos agregados: {count}."
+
+msgid "Favorites exported: {count}."
+msgstr "Favoritos exportados: {count}."
+
+msgid "The file must contain a JSON list of valid GitHub repositories."
+msgstr "El archivo debe contener una lista JSON de repositorios válidos de GitHub."
